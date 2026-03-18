@@ -12,7 +12,6 @@ public with sharing class GuestReviewController {
             SELECT
                 Id,
                 Rating__c,
-                Rating_Value__c,
                 Comments__c,
                 Contact__r.Name,
                 Contact__r.Photo_URL__c,

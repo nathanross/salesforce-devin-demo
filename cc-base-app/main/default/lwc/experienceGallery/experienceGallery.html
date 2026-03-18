@@ -86,7 +86,7 @@
                         label="Previous"
                         icon-name="utility:chevronleft"
                         onclick={handlePreviousPage}
-                        disabled={isNotFirstPage}
+                        disabled={isFirstPage}
                         variant="neutral"
                         class="slds-p-right_small"
                     ></lightning-button>
@@ -98,7 +98,7 @@
                         icon-name="utility:chevronright"
                         icon-position="right"
                         onclick={handleNextPage}
-                        disabled={isNotLastPage}
+                        disabled={isLastPage}
                         variant="neutral"
                     ></lightning-button>
                 </div>

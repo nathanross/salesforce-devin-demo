@@ -112,12 +112,12 @@ export default class ExperienceGallery extends NavigationMixin(
         return this.experiences && this.experiences.length === 0;
     }
 
-    get isNotFirstPage() {
-        return this.pageNumber > 1;
+    get isFirstPage() {
+        return this.pageNumber <= 1;
     }
 
-    get isNotLastPage() {
-        return this.pageNumber < this.totalPages;
+    get isLastPage() {
+        return this.pageNumber >= this.totalPages;
     }
 
     get totalPages() {
