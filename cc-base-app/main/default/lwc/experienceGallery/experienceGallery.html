@@ -1,0 +1,108 @@
+<template>
+    <lightning-card title="Experience Gallery" icon-name="standard:entitlement">
+        <div slot="actions">
+            <lightning-combobox
+                name="typeFilter"
+                label="Filter by Type"
+                value={type}
+                options={types}
+                onchange={handleTypeChange}
+                variant="label-hidden"
+            ></lightning-combobox>
+        </div>
+
+        <div class="slds-var-p-around_medium">
+            <template lwc:if={error}>
+                <c-error-panel errors={error}></c-error-panel>
+            </template>
+
+            <template lwc:elseif={hasNoExperiences}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <p class="slds-text-heading_small">
+                        No experiences found for this type.
+                    </p>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasExperiences}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={experiences} for:item="exp">
+                        <div
+                            key={exp.Id}
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-bottom_medium"
+                        >
+                            <div
+                                class="experience-card slds-box"
+                                data-id={exp.Id}
+                                onclick={handleExperienceClick}
+                            >
+                                <img
+                                    src={exp.Picture_URL__c}
+                                    alt={exp.Name}
+                                    class="card-image"
+                                />
+                                <div class="card-body">
+                                    <h3
+                                        class="slds-text-heading_small slds-truncate"
+                                    >
+                                        <strong>{exp.Name}</strong>
+                                    </h3>
+                                    <div
+                                        class="slds-grid slds-grid_align-spread slds-p-top_xx-small"
+                                    >
+                                        <div class="rating-stars">
+                                            <template
+                                                for:each={exp.ratingStars}
+                                                for:item="star"
+                                            >
+                                                <lightning-icon
+                                                    key={star.key}
+                                                    icon-name={star.icon}
+                                                    size="xx-small"
+                                                    class={star.class}
+                                                    alternative-text="Star"
+                                                ></lightning-icon>
+                                            </template>
+                                            <span
+                                                class="slds-p-left_xx-small rating-text"
+                                                >{exp.ratingDisplay}</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <p
+                                        class="slds-p-top_xx-small description-text slds-line-clamp_small"
+                                    >
+                                        {exp.Description__c}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Pagination -->
+                <div class="slds-grid slds-grid_align-center slds-p-top_medium">
+                    <lightning-button
+                        label="Previous"
+                        icon-name="utility:chevronleft"
+                        onclick={handlePreviousPage}
+                        disabled={isFirstPage}
+                        variant="neutral"
+                        class="slds-p-right_small"
+                    ></lightning-button>
+                    <span class="slds-align-middle slds-p-horizontal_medium"
+                        >{pageInfo}</span
+                    >
+                    <lightning-button
+                        label="Next"
+                        icon-name="utility:chevronright"
+                        icon-position="right"
+                        onclick={handleNextPage}
+                        disabled={isLastPage}
+                        variant="neutral"
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

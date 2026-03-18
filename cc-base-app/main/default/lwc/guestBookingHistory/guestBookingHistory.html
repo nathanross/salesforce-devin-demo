@@ -1,0 +1,134 @@
+<template>
+    <lightning-card title="Booking History" icon-name="standard:work_order">
+        <div slot="actions">
+            <lightning-combobox
+                name="statusFilter"
+                label="Filter"
+                value={filter}
+                options={filterOptions}
+                onchange={handleFilterChange}
+                variant="label-hidden"
+            ></lightning-combobox>
+        </div>
+
+        <div class="slds-var-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={error}>
+                <c-error-panel errors={error}></c-error-panel>
+            </template>
+
+            <template lwc:elseif={hasNoBookings}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <p class="slds-text-heading_small">No bookings found.</p>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasBookings}>
+                <!-- Summary bar -->
+                <div
+                    class="slds-grid slds-grid_align-spread slds-p-bottom_small slds-border_bottom"
+                >
+                    <span class="slds-text-body_regular"
+                        >{bookingCountLabel}</span
+                    >
+                    <span class="slds-text-body_regular"
+                        >Total Spent: <strong>{totalSpent}</strong></span
+                    >
+                </div>
+
+                <!-- Booking list -->
+                <template for:each={filteredBookings} for:item="booking">
+                    <div
+                        key={booking.Id}
+                        class={booking.cardClass}
+                        data-id={booking.Id}
+                        onclick={handleBookingClick}
+                    >
+                        <div class="slds-grid slds-wrap">
+                            <!-- Thumbnail -->
+                            <div
+                                class="slds-size_2-of-12 slds-align_absolute-center"
+                            >
+                                <template lwc:if={booking.pictureUrl}>
+                                    <img
+                                        src={booking.pictureUrl}
+                                        alt={booking.Experience_Name__c}
+                                        class="booking-thumbnail"
+                                    />
+                                </template>
+                                <template lwc:else>
+                                    <lightning-icon
+                                        icon-name="standard:event"
+                                        size="medium"
+                                        alternative-text="Experience"
+                                    ></lightning-icon>
+                                </template>
+                            </div>
+
+                            <!-- Details -->
+                            <div class="slds-size_7-of-12 slds-p-left_small">
+                                <h3
+                                    class="slds-text-heading_small slds-truncate"
+                                >
+                                    <strong
+                                        >{booking.Experience_Name__c}</strong
+                                    >
+                                </h3>
+                                <div
+                                    class="slds-grid slds-wrap slds-p-top_xx-small detail-row"
+                                >
+                                    <div class="slds-size_1-of-2">
+                                        <lightning-icon
+                                            icon-name="utility:event"
+                                            size="xx-small"
+                                            alternative-text="Date"
+                                            class="detail-icon"
+                                        ></lightning-icon>
+                                        <lightning-formatted-date-time
+                                            value={booking.Date__c}
+                                            month="short"
+                                            day="numeric"
+                                            year="numeric"
+                                        ></lightning-formatted-date-time>
+                                    </div>
+                                    <div class="slds-size_1-of-2">
+                                        <lightning-icon
+                                            icon-name="utility:groups"
+                                            size="xx-small"
+                                            alternative-text="Guests"
+                                            class="detail-icon"
+                                        ></lightning-icon>
+                                        <span
+                                            >{booking.Number_of_Guests__c}
+                                            guests</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Status & Price -->
+                            <div
+                                class="slds-size_3-of-12 slds-text-align_right slds-align-middle"
+                            >
+                                <div>
+                                    <lightning-badge
+                                        label={booking.Status__c}
+                                        icon-name={booking.statusIcon}
+                                    ></lightning-badge>
+                                </div>
+                                <div class="slds-p-top_xx-small">
+                                    <template lwc:if={booking.Total_Price__c}>
+                                        <lightning-formatted-number
+                                            value={booking.Total_Price__c}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                        ></lightning-formatted-number>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
