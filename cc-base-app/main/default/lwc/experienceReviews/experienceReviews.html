@@ -1,0 +1,110 @@
+<template>
+    <lightning-card title="Guest Reviews" icon-name="standard:feedback">
+        <div slot="actions">
+            <lightning-combobox
+                name="sortBy"
+                label="Sort"
+                value={sortBy}
+                options={sortOptions}
+                onchange={handleSortChange}
+                variant="label-hidden"
+            ></lightning-combobox>
+        </div>
+
+        <div class="slds-var-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={error}>
+                <c-error-panel errors={error}></c-error-panel>
+            </template>
+
+            <template lwc:else>
+                <!-- Average rating summary -->
+                <div
+                    class="slds-grid slds-grid_vertical-align-center slds-p-bottom_small slds-border_bottom"
+                >
+                    <div class="average-rating-value">{averageRating}</div>
+                    <div class="slds-p-left_small">
+                        <div class="star-row">
+                            <template for:each={averageStars} for:item="star">
+                                <lightning-icon
+                                    key={star.key}
+                                    icon-name="utility:favorite"
+                                    size="xx-small"
+                                    class={star.class}
+                                    alternative-text="Star"
+                                ></lightning-icon>
+                            </template>
+                        </div>
+                        <div class="review-count">{reviewCountLabel}</div>
+                    </div>
+                </div>
+
+                <!-- Review list -->
+                <template lwc:if={hasNoReviews}>
+                    <div class="slds-align_absolute-center slds-p-around_large">
+                        <p class="slds-text-heading_small">
+                            No reviews yet. Be the first to share your
+                            experience!
+                        </p>
+                    </div>
+                </template>
+
+                <template lwc:if={hasReviews}>
+                    <template for:each={sortedReviews} for:item="review">
+                        <div key={review.Id} class="review-card">
+                            <div class="slds-grid">
+                                <!-- Reviewer avatar -->
+                                <div class="reviewer-avatar-container">
+                                    <img
+                                        src={review.reviewerPhoto}
+                                        alt={review.reviewerName}
+                                        class="reviewer-avatar"
+                                    />
+                                </div>
+
+                                <!-- Review content -->
+                                <div class="slds-col slds-p-left_small">
+                                    <div
+                                        class="slds-grid slds-grid_align-spread"
+                                    >
+                                        <div>
+                                            <strong
+                                                >{review.reviewerName}</strong
+                                            >
+                                            <div class="star-row">
+                                                <template
+                                                    for:each={review.stars}
+                                                    for:item="star"
+                                                >
+                                                    <lightning-icon
+                                                        key={star.key}
+                                                        icon-name="utility:favorite"
+                                                        size="xx-small"
+                                                        class={star.class}
+                                                        alternative-text="Star"
+                                                    ></lightning-icon>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <div class="review-date">
+                                            <lightning-formatted-date-time
+                                                value={review.CreatedDate}
+                                                month="short"
+                                                day="numeric"
+                                                year="numeric"
+                                            ></lightning-formatted-date-time>
+                                        </div>
+                                    </div>
+                                    <template lwc:if={review.Comments__c}>
+                                        <p class="review-comment">
+                                            {review.Comments__c}
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
